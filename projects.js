@@ -128,6 +128,7 @@ const projectsData = [
         title: "WAREFIVE - Warehouse Management System",
         // Link domain produksi (ganti URL di bawah dengan domain asli Anda):
         liveUrl: "https://warefive.my.id/",
+        livePreview: true,
         repoUrl: "https://github.com/Yusronaritama/warehouse.git",
         // 3 Gambar screenshot/mockup lokal:
         images: [
@@ -448,10 +449,35 @@ function renderProjects() {
 
         const hasImages = project.images && project.images.length > 0;
 
-        // Render preview: Slider 3 Gambar jika hasImages=true, atau Default Preview jika hasImages=false
+        // Render preview: Live Iframe jika livePreview=true, Slider Gambar jika hasImages=true, atau Default Preview
         let previewContent = '';
 
-        if (hasImages) {
+        if (project.liveUrl && project.livePreview) {
+            previewContent = `
+                <div class="relative h-64 overflow-hidden bg-slate-950 select-none">
+                    <!-- Fallback UI saat iframe sedang dimuat atau jika gagal dimuat -->
+                    <div class="absolute inset-0 w-full h-full">
+                        ${project.renderLiveUI()}
+                    </div>
+
+                    <!-- Live Website Preview (Desktop viewport 3.33x diskalakan 0.3x agar pas di kartu) -->
+                    <iframe src="${project.liveUrl}"
+                            title="Live preview ${project.title}"
+                            loading="lazy"
+                            sandbox="allow-scripts allow-same-origin"
+                            onload="this.classList.remove('opacity-0')"
+                            class="relative z-10 w-[333.333%] h-[333.333%] origin-top-left scale-[0.3] border-0 bg-white opacity-0 transition-opacity duration-500 pointer-events-none">
+                    </iframe>
+
+                    <!-- Overlay halus & badge Live Preview -->
+                    <div class="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"></div>
+                    <div class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[9px] font-mono text-emerald-400 border border-emerald-500/40 flex items-center gap-1.5 shadow-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>LIVE</span>
+                    </div>
+                </div>
+            `;
+        } else if (hasImages) {
             previewContent = `
                 <div class="relative h-64 overflow-hidden bg-slate-900 group/slider select-none">
                     <!-- Track Gambar Slider -->
