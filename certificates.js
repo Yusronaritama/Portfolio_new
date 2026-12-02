@@ -1,5 +1,40 @@
 const certificatesData = [
     {
+        title: "IBM SkillsBuild - Artificial Intelligence Fundamentals",
+        date: "29 November 2026",
+        image: "images/certificates/Certificate_IBM/Completion Certificate _ SkillsBuild.pdf"
+    },
+    {
+        title: "IBM SkillsBuild - Run AI Models with IBM Watson Studio",
+        date: "29 November 2026",
+        image: "images/certificates/Certificate_IBM/Completion Certificate Run_ SkillsBuild.pdf"
+    },
+    {
+        title: "IBM SkillsBuild - Machine Learning and Deep Learning",
+        date: "29 November 2026",
+        image: "images/certificates/Certificate_IBM/Completion Certificate Machine_ SkillsBuild.pdf"
+    },
+    {
+        title: "IBM SkillsBuild - AI Ethics",
+        date: "29 November 2026",
+        image: "images/certificates/Certificate_IBM/Completion Certificate Ethics_ SkillsBuild.pdf"
+    },
+    {
+        title: "IBM SkillsBuild - Your Future in AI: The Job Landscape",
+        date: "29 November 2026",
+        image: "images/certificates/Certificate_IBM/Completion Certificate MasaDepan_ SkillsBuild.pdf"
+    },
+    {
+        title: "IBM SkillsBuild - Natural Language Processing and Computer Vision",
+        date: "28 November 2026",
+        image: "images/certificates/Certificate_IBM/Completion Certificate Natural_ SkillsBuild.pdf"
+    },
+    {
+        title: "IBM SkillsBuild - Introduction to Artificial Intelligence",
+        date: "28 November 2026",
+        image: "images/certificates/Certificate_IBM/Completion Certificate Intro _ SkillsBuild.pdf"
+    },
+    {
         title: "HUAWEI ICT Academy - Artificial Intelligence and Applications",
         date: "September 2025",
         image: "images/certificates/photo HUAWEI.png"
