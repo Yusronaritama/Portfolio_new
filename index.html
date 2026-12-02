@@ -164,22 +164,33 @@
 
             <!-- Desktop Nav Items -->
             <nav class="hidden md:flex items-center space-x-1" aria-label="Navigasi Utama">
-                <a href="#tentang"
+                <a href="#tentang" data-i18n="nav.about"
                     class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">Tentang</a>
-                <a href="#pengalaman"
+                <a href="#pengalaman" data-i18n="nav.experience"
                     class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">Pengalaman</a>
-                <a href="#keahlian"
+                <a href="#keahlian" data-i18n="nav.skills"
                     class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">Keahlian</a>
-                <a href="#proyek"
+                <a href="#proyek" data-i18n="nav.projects"
                     class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">Proyek</a>
-                <a href="#sertifikasi"
+                <a href="#sertifikasi" data-i18n="nav.certificates"
                     class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">Sertifikasi</a>
-                <a href="#kontak"
+                <a href="#kontak" data-i18n="nav.contact"
                     class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">Kontak</a>
             </nav>
 
-            <!-- Header Action Button -->
-            <div class="hidden md:flex items-center gap-3">
+            <!-- Header Action Button & Language Switcher -->
+            <div class="hidden md:flex items-center gap-2.5">
+                <!-- Language Switcher (ID / EN / DE) -->
+                <div class="inline-flex items-center p-1 rounded-xl bg-slate-900/90 border border-slate-700/80 shadow-inner"
+                    role="group" aria-label="Language Switcher">
+                    <button type="button" onclick="setLanguage('id')" data-lang-btn="id"
+                        class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-200 text-slate-950 shadow-sm transition-all">ID</button>
+                    <button type="button" onclick="setLanguage('en')" data-lang-btn="en"
+                        class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all">EN</button>
+                    <button type="button" onclick="setLanguage('de')" data-lang-btn="de"
+                        class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all">DE</button>
+                </div>
+
                 <a href="cv/CV YUSRONARITAMA.pdf" target="_blank" rel="noopener noreferrer"
                     class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 hover:border-slate-400/80 transition-all flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
                     <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -187,12 +198,12 @@
                             d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                         </path>
                     </svg>
-                    <span>Lihat CV</span>
+                    <span data-i18n="nav.viewCv">Lihat CV</span>
                 </a>
-                <a href="mailto:yusronaritama@gmail.com"
+                <a href="#kontak"
                     class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 hover:border-slate-400/80 transition-all flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
                     <span class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></span>
-                    Hubungi Saya
+                    <span data-i18n="nav.contactMe">Hubungi Saya</span>
                 </a>
             </div>
 
@@ -215,17 +226,29 @@
         <div id="mobile-menu"
             class="hidden md:hidden border-b border-slate-800 bg-obsidian/95 backdrop-blur-xl px-6 py-5 transition-all">
             <nav class="flex flex-col space-y-2">
-                <a href="#tentang"
+                <!-- Mobile Language Switcher -->
+                <div class="flex items-center justify-between px-4 py-2.5 mb-1 rounded-xl bg-slate-900/90 border border-slate-800">
+                    <span class="text-xs font-mono text-slate-400" data-i18n="nav.langLabel">Bahasa</span>
+                    <div class="inline-flex items-center gap-1" role="group" aria-label="Mobile Language Switcher">
+                        <button type="button" onclick="setLanguage('id')" data-lang-btn="id"
+                            class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-200 text-slate-950 shadow-sm transition-all">ID</button>
+                        <button type="button" onclick="setLanguage('en')" data-lang-btn="en"
+                            class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all">EN</button>
+                        <button type="button" onclick="setLanguage('de')" data-lang-btn="de"
+                            class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all">DE</button>
+                    </div>
+                </div>
+                <a href="#tentang" data-i18n="nav.about"
                     class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition">Tentang</a>
-                <a href="#pengalaman"
+                <a href="#pengalaman" data-i18n="nav.experience"
                     class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition">Pengalaman</a>
-                <a href="#keahlian"
+                <a href="#keahlian" data-i18n="nav.skills"
                     class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition">Keahlian</a>
-                <a href="#proyek"
+                <a href="#proyek" data-i18n="nav.projects"
                     class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition">Proyek</a>
-                <a href="#sertifikasi"
+                <a href="#sertifikasi" data-i18n="nav.certificates"
                     class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition">Sertifikasi</a>
-                <a href="#kontak"
+                <a href="#kontak" data-i18n="nav.contact"
                     class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition">Kontak</a>
                 <div class="pt-3 grid grid-cols-2 gap-2">
                     <a href="cv/CV YUSRONARITAMA.pdf" target="_blank" rel="noopener noreferrer"
@@ -235,11 +258,11 @@
                                 d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                             </path>
                         </svg>
-                        Lihat CV
+                        <span data-i18n="nav.viewCv">Lihat CV</span>
                     </a>
-                    <a href="mailto:yusronaritama@gmail.com"
-                        class="w-full py-3 px-3 rounded-xl text-center text-xs font-semibold text-slate-950 bg-gradient-to-r from-slate-200 via-zinc-200 to-slate-300 hover:from-white hover:to-slate-200 transition flex items-center justify-center shadow-lg shadow-black/40">
-                        Kirim Email
+                    <a href="#kontak"
+                        class="mobile-nav-link w-full py-3 px-3 rounded-xl text-center text-xs font-semibold text-slate-950 bg-gradient-to-r from-slate-200 via-zinc-200 to-slate-300 hover:from-white hover:to-slate-200 transition flex items-center justify-center shadow-lg shadow-black/40">
+                        <span data-i18n="nav.sendEmail">Kirim Email</span>
                     </a>
                 </div>
             </nav>
@@ -297,31 +320,31 @@
             <div
                 class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs font-medium shadow-inner">
                 <span class="w-2 h-2 rounded-full bg-slate-300 animate-ping"></span>
-                <span>Terbuka untuk Kolaborasi & Proyek Web</span>
+                <span data-i18n="hero.availability">Terbuka untuk Kolaborasi & Proyek Web</span>
             </div>
 
             <!-- Main Heading -->
             <div class="space-y-4">
                 <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1]">
-                    Halo, saya <br class="hidden sm:inline" />
+                    <span data-i18n="hero.greeting">Halo, saya</span> <br class="hidden sm:inline" />
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400">
                         Yusronaritama
                     </span>
                 </h1>
-                <p class="text-base sm:text-lg text-slate-300 font-mono font-medium tracking-wide">
+                <p data-i18n="hero.subtitle" class="text-base sm:text-lg text-slate-300 font-mono font-medium tracking-wide">
                     Web & Software Developer | Mahasiswa Teknik Informatika
                 </p>
             </div>
 
             <!-- Description -->
-            <p class="text-base md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
+            <p data-i18n="hero.desc" class="text-base md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
                 Fokus mengembangkan sistem web dinamis, aplikasi spasial interaktif berbasis peta, serta pemeliharaan
                 dan optimasi backend server produksi.
             </p>
 
             <!-- CTA Buttons -->
             <div class="pt-3 flex flex-col sm:flex-row justify-center items-center gap-4">
-                <a href="#proyek"
+                <a href="#proyek" data-i18n="hero.ctaProjects"
                     class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-slate-200 via-zinc-200 to-slate-300 hover:from-white hover:to-slate-200 transition-all shadow-lg shadow-white/5 hover:shadow-white/10 hover:-translate-y-0.5 duration-200 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none text-center">
                     Jelajahi Proyek Saya
                 </a>
@@ -332,9 +355,9 @@
                             d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                         </path>
                     </svg>
-                    <span>Lihat CV</span>
+                    <span data-i18n="nav.viewCv">Lihat CV</span>
                 </a>
-                <a href="#kontak"
+                <a href="#kontak" data-i18n="nav.contactMe"
                     class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-slate-200 hover:text-white border border-slate-700 hover:border-slate-500/60 bg-slate-900/60 hover:bg-slate-800/80 transition-all hover:-translate-y-0.5 duration-200 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none text-center">
                     Hubungi Saya
                 </a>
@@ -344,25 +367,25 @@
             <div class="pt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
                 <div
                     class="p-4 rounded-2xl bg-cardbg/80 border border-slate-800 hover:border-slate-600 transition backdrop-blur-sm">
-                    <span
+                    <span data-i18n="hero.snap1Label"
                         class="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold block mb-1">Spesialisasi</span>
-                    <p class="text-sm font-semibold text-white">Full-Stack & Sistem Web</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Frontend responsif dan backend modular</p>
+                    <p data-i18n="hero.snap1Title" class="text-sm font-semibold text-white">Full-Stack & Sistem Web</p>
+                    <p data-i18n="hero.snap1Desc" class="text-xs text-slate-400 mt-0.5">Frontend responsif dan backend modular</p>
                 </div>
                 <div
                     class="p-4 rounded-2xl bg-cardbg/80 border border-slate-800 hover:border-slate-600 transition backdrop-blur-sm">
-                    <span
+                    <span data-i18n="hero.snap2Label"
                         class="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold block mb-1">Geospasial</span>
-                    <p class="text-sm font-semibold text-white">Pemetaan Interaktif</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Integrasi Leaflet.js & data koordinat</p>
+                    <p data-i18n="hero.snap2Title" class="text-sm font-semibold text-white">Pemetaan Interaktif</p>
+                    <p data-i18n="hero.snap2Desc" class="text-xs text-slate-400 mt-0.5">Integrasi Leaflet.js & data koordinat</p>
                 </div>
                 <div
                     class="p-4 rounded-2xl bg-cardbg/80 border border-slate-800 hover:border-slate-600 transition backdrop-blur-sm">
-                    <span
+                    <span data-i18n="hero.snap3Label"
                         class="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold block mb-1">Pengalaman
                         Nyata</span>
-                    <p class="text-sm font-semibold text-white">Live System Maintenance</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Bug fixing & integrasi form server PMB</p>
+                    <p data-i18n="hero.snap3Title" class="text-sm font-semibold text-white">Live System Maintenance</p>
+                    <p data-i18n="hero.snap3Desc" class="text-xs text-slate-400 mt-0.5">Bug fixing & integrasi form server PMB</p>
                 </div>
             </div>
 
@@ -384,9 +407,9 @@
 
         <div class="max-w-5xl mx-auto relative z-10">
             <div class="text-center mb-16 space-y-3">
-                <h2 class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Profil Ringkas
+                <h2 data-i18n="about.kicker" class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Profil Ringkas
                 </h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Tentang Saya</h3>
+                <h3 data-i18n="about.title" class="text-3xl md:text-4xl font-bold text-white tracking-tight">Tentang Saya</h3>
                 <div class="w-12 h-1 bg-gradient-to-r from-slate-400 to-zinc-500 mx-auto rounded-full"></div>
             </div>
 
@@ -394,19 +417,19 @@
 
                 <!-- Left Column: Biography Narrative -->
                 <div class="md:col-span-7 space-y-5 text-slate-300 leading-relaxed text-base">
-                    <p>
-                        Saya adalah mahasiswa semester 6 Teknik Informatika di Universitas Buana Perjuangan Karawang
+                    <p data-i18n="about.p1">
+                        Saya adalah mahasiswa semester 7 Teknik Informatika di Universitas Buana Perjuangan Karawang
                         yang memiliki antusiasme tinggi dalam pengembangan web, perangkat lunak, dan eksplorasi di
                         bidang Data Science serta Machine Learning.
                     </p>
-                    <p>
+                    <p data-i18n-html="about.p2">
                         Saya terbiasa menangani proyek dan arsitektur sistem berbasis kebutuhan nyata. Pengalaman saya
                         membentang dari pemeliharaan sistem Penerimaan Mahasiswa Baru (PMB) UBP Karawang, merancang
                         arsitektur web modern seperti <strong>WAREFIVE</strong> (menggunakan ekosistem Laravel dengan
                         integrasi modular Vue.js) dan sistem <strong>Manajemen Barang</strong> murni berbasis Laravel,
                         hingga pengembangan aplikasi mobile (GoRentall) dan portal GIS spasial desa.
                     </p>
-                    <p class="text-slate-400 text-sm">
+                    <p data-i18n="about.p3" class="text-slate-400 text-sm">
                         Di luar penulisan kode dan perancangan antarmuka visual dengan Figma, saya menaruh minat
                         mendalam pada sejarah militer, sejarah dunia, dan geopolitik, sebuah hobi yang kerap memberikan
                         perspektif analitis yang tajam saat saya memecahkan masalah logika dalam pemrograman.
@@ -434,15 +457,15 @@
                         class="bg-cardbg/90 border border-slate-700/70 rounded-2xl p-6 sm:p-7 shadow-xl shadow-black/30 space-y-5">
                         <h4 class="text-white font-bold text-lg border-b border-slate-800 pb-3 flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-                            Informasi Kontak & Status
+                            <span data-i18n="about.cardTitle">Informasi Kontak & Status</span>
                         </h4>
 
                         <div class="space-y-3.5 text-sm">
                             <!-- Kolom Pendidikan dengan Logo Kampus & Keterangan Tepat di Bawah Logo -->
                             <div class="py-2.5 border-b border-slate-800/60">
                                 <div class="flex items-center justify-between mb-2.5">
-                                    <span class="text-slate-400 font-mono text-xs">Pendidikan:</span>
-                                    <span
+                                    <span data-i18n="about.eduLabel" class="text-slate-400 font-mono text-xs">Pendidikan:</span>
+                                    <span data-i18n="about.eduBadge"
                                         class="text-[10px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">Perguruan
                                         Tinggi</span>
                                 </div>
@@ -462,33 +485,33 @@
                                             class="text-white font-bold text-base sm:text-lg tracking-tight leading-snug">
                                             Universitas Buana Perjuangan Karawang
                                         </h5>
-                                        <p class="text-xs sm:text-sm text-slate-300 font-medium">
+                                        <p data-i18n="about.eduDegree" class="text-xs sm:text-sm text-slate-300 font-medium">
                                             S1 Teknik Informatika
                                         </p>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
-                                <span class="text-slate-400 font-mono text-xs">Lokasi:</span>
-                                <span class="text-white font-medium">Karawang, Jawa Barat</span>
+                                <span data-i18n="about.locLabel" class="text-slate-400 font-mono text-xs">Lokasi:</span>
+                                <span data-i18n="about.locValue" class="text-white font-medium">Karawang, Jawa Barat</span>
                             </div>
                             <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
-                                <span class="text-slate-400 font-mono text-xs">Fokus Tech:</span>
-                                <span class="text-white font-medium">Web, Mobile & Data</span>
+                                <span data-i18n="about.focusLabel" class="text-slate-400 font-mono text-xs">Fokus Tech:</span>
+                                <span data-i18n="about.focusValue" class="text-white font-medium">Web, Mobile & Data</span>
                             </div>
                             <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
-                                <span class="text-slate-400 font-mono text-xs">Email Utama:</span>
+                                <span data-i18n="about.emailLabel" class="text-slate-400 font-mono text-xs">Email Utama:</span>
                                 <span class="text-slate-300 font-mono text-xs select-all">yusronaritama@gmail.com</span>
                             </div>
                             <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
-                                <span class="text-slate-400 font-mono text-xs">No Whatsapp:</span>
+                                <span data-i18n="about.waLabel" class="text-slate-400 font-mono text-xs">No Whatsapp:</span>
                                 <span class="text-slate-200 font-mono text-xs select-all">+62 857-9595-0577</span>
                             </div>
                             <div class="flex justify-between items-center py-1">
-                                <span class="text-slate-400 font-mono text-xs">Status Kolaborasi:</span>
+                                <span data-i18n="about.statusLabel" class="text-slate-400 font-mono text-xs">Status Kolaborasi:</span>
                                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                    Terbuka
+                                    <span data-i18n="about.statusOpen">Terbuka</span>
                                 </span>
                             </div>
                         </div>
@@ -502,7 +525,7 @@
                                         d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                                     </path>
                                 </svg>
-                                <span>Lihat CV</span>
+                                <span data-i18n="nav.viewCv">Lihat CV</span>
                             </a>
                             <button type="button" onclick="copyEmailToClipboard()"
                                 class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/70 hover:border-slate-500/60 transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
@@ -512,7 +535,7 @@
                                         d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3">
                                     </path>
                                 </svg>
-                                <span>Salin Email</span>
+                                <span data-i18n="about.copyEmail">Salin Email</span>
                             </button>
                         </div>
                     </div>
@@ -539,10 +562,10 @@
 
             <!-- Section Header -->
             <div class="text-center mb-16 space-y-3">
-                <h2 class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Rekam Jejak &
+                <h2 data-i18n="exp.kicker" class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Rekam Jejak &
                     Perjalanan</h2>
-                <h3 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Pengalaman Saya</h3>
-                <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                <h3 data-i18n="exp.title" class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Pengalaman Saya</h3>
+                <p data-i18n="exp.subtitle" class="text-slate-400 text-sm max-w-xl mx-auto">
                     Kombinasi pengalaman teknis pemeliharaan server produksi, pengembangan web & sistem spasial, hingga
                     aktivitas akademik.
                 </p>
@@ -580,16 +603,16 @@
                                     <span
                                         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-slate-300 bg-slate-900 border border-slate-700/80 shadow-sm">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                        2026 - Sekarang (Live)
+                                        <span data-i18n="exp.warefive.date">2026 - Sekarang (Live)</span>
                                     </span>
-                                    <span
+                                    <span data-i18n="exp.warefive.badge"
                                         class="text-[11px] font-mono text-emerald-300 bg-emerald-950/60 px-2.5 py-0.5 rounded border border-emerald-800/60">
                                         Production WMS
                                     </span>
                                 </div>
 
                                 <div>
-                                    <h4
+                                    <h4 data-i18n="exp.warefive.title"
                                         class="text-white font-bold text-lg md:text-xl tracking-tight group-hover:text-white transition-colors">
                                         Full-Stack Developer - WAREFIVE
                                     </h4>
@@ -604,12 +627,12 @@
 
                                 <ul
                                     class="space-y-2 text-slate-300 text-xs sm:text-sm leading-relaxed list-disc list-inside">
-                                    <li>Merancang dan mengembangkan sistem manajemen gudang <strong
+                                    <li data-i18n-html="exp.warefive.b1">Merancang dan mengembangkan sistem manajemen gudang <strong
                                             class="text-white font-semibold">WAREFIVE</strong> hingga tahap produksi
                                         live pada domain warefive.my.id.</li>
-                                    <li>Mengimplementasikan manajemen stok SKU, pelacakan barang masuk dan keluar
+                                    <li data-i18n="exp.warefive.b2">Mengimplementasikan manajemen stok SKU, pelacakan barang masuk dan keluar
                                         (inbound/outbound), serta audit mutasi inventaris terstruktur.</li>
-                                    <li>Menangani deployment ke server produksi, konfigurasi SSL/HTTPS, serta optimasi
+                                    <li data-i18n="exp.warefive.b3">Menangani deployment ke server produksi, konfigurasi SSL/HTTPS, serta optimasi
                                         performa aplikasi dan basis data.</li>
                                 </ul>
 
@@ -652,16 +675,16 @@
                                     <span
                                         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-slate-300 bg-slate-900 border border-slate-700/80 shadow-sm">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                        2025 - Sekarang (Aktif)
+                                        <span data-i18n="exp.pmb.date">2025 - Sekarang (Aktif)</span>
                                     </span>
-                                    <span
+                                    <span data-i18n="exp.pmb.badge"
                                         class="text-[11px] font-mono text-slate-400 bg-slate-900/80 px-2.5 py-0.5 rounded border border-slate-800">
                                         Server Production
                                     </span>
                                 </div>
 
                                 <div>
-                                    <h4
+                                    <h4 data-i18n="exp.pmb.title"
                                         class="text-white font-bold text-lg md:text-xl tracking-tight group-hover:text-white transition-colors">
                                         Core Developer & Maintenance Server PMB
                                     </h4>
@@ -672,11 +695,11 @@
 
                                 <ul
                                     class="space-y-2 text-slate-300 text-xs sm:text-sm leading-relaxed list-disc list-inside">
-                                    <li>Bertanggung jawab menjaga keandalan backend sistem Penerimaan Mahasiswa Baru
+                                    <li data-i18n="exp.pmb.b1">Bertanggung jawab menjaga keandalan backend sistem Penerimaan Mahasiswa Baru
                                         (PMB) online untuk ribuan pendaftar aktif.</li>
-                                    <li>Melakukan refactoring query basis data MySQL serta indexing tabel, sukses
+                                    <li data-i18n="exp.pmb.b2">Melakukan refactoring query basis data MySQL serta indexing tabel, sukses
                                         memangkas latency response time formulir hingga 42%.</li>
-                                    <li>Investigasi bug form registrasi dan penanganan cepat (*live hotfix*) pada
+                                    <li data-i18n="exp.pmb.b3">Investigasi bug form registrasi dan penanganan cepat (live hotfix) pada
                                         endpoint API form pendaftaran langsung di server live.</li>
                                 </ul>
 
@@ -723,29 +746,29 @@
                                         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-slate-300 bg-slate-900 border border-slate-700">
                                         2026
                                     </span>
-                                    <span
+                                    <span data-i18n="exp.kkn.badge"
                                         class="text-[11px] font-mono text-emerald-300 bg-emerald-950/60 px-2.5 py-0.5 rounded border border-emerald-800/60">
                                         Pengabdian Masyarakat
                                     </span>
                                 </div>
 
                                 <div>
-                                    <h4
+                                    <h4 data-i18n="exp.kkn.title"
                                         class="text-white font-bold text-lg md:text-xl tracking-tight group-hover:text-white transition-colors">
                                         Koordinator IT & Web GIS Developer
                                     </h4>
                                     <p class="text-slate-300 text-sm font-semibold flex items-center gap-1.5 mt-1">
-                                        <span>🌾</span> KKN Desa Wanajaya (LPPM UBP Karawang)
+                                        <span>🌾</span> <span data-i18n="exp.kkn.place">KKN Desa Wanajaya (LPPM UBP Karawang)</span>
                                     </p>
                                 </div>
 
                                 <ul
                                     class="space-y-2 text-slate-300 text-xs sm:text-sm leading-relaxed list-disc list-inside">
-                                    <li>Merancang dan membangun portal web profil desa interaktif sebagai pusat
+                                    <li data-i18n="exp.kkn.b1">Merancang dan membangun portal web profil desa interaktif sebagai pusat
                                         keterbukaan informasi dan profil aparatur desa.</li>
-                                    <li>Mengembangkan sistem informasi geospasial (GIS) berbasis Leaflet.js yang
+                                    <li data-i18n="exp.kkn.b2">Mengembangkan sistem informasi geospasial (GIS) berbasis Leaflet.js yang
                                         memetakan batas 4 dusun, fasilitas umum, dan 14 titik potensi UMKM warga.</li>
-                                    <li>Menginisiasi digitalisasi data potensi desa serta memberikan pendampingan teknis
+                                    <li data-i18n="exp.kkn.b3">Menginisiasi digitalisasi data potensi desa serta memberikan pendampingan teknis
                                         pemanfaatan portal digital bagi perangkat desa.</li>
                                 </ul>
 
@@ -786,33 +809,33 @@
                                     <span
                                         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-slate-300 bg-slate-900 border border-slate-700/80 shadow-sm">
                                         <span class="w-1.5 h-1.5 rounded-full bg-slate-300 animate-pulse"></span>
-                                        2023 - Sekarang
+                                        <span data-i18n="exp.indep.date">2023 - Sekarang</span>
                                     </span>
-                                    <span
+                                    <span data-i18n="exp.indep.badge"
                                         class="text-[11px] font-mono text-slate-400 bg-slate-900/80 px-2.5 py-0.5 rounded border border-slate-800">
                                         Software Engineering
                                     </span>
                                 </div>
 
                                 <div>
-                                    <h4
+                                    <h4 data-i18n="exp.indep.title"
                                         class="text-white font-bold text-lg md:text-xl tracking-tight group-hover:text-white transition-colors">
                                         Independent Web & Software Developer
                                     </h4>
                                     <p class="text-slate-300 text-sm font-semibold flex items-center gap-1.5 mt-1">
-                                        <span>💻</span> Proyek Personal & Klien
+                                        <span>💻</span> <span data-i18n="exp.indep.place">Proyek Personal & Klien</span>
                                     </p>
                                 </div>
 
                                 <ul
                                     class="space-y-2 text-slate-300 text-xs sm:text-sm leading-relaxed list-disc list-inside">
-                                    <li>Membangun aplikasi mobile rental kendaraan <strong
+                                    <li data-i18n-html="exp.indep.b1">Membangun aplikasi mobile rental kendaraan <strong
                                             class="text-white font-semibold">GoRentall</strong> berbasis Ionic
                                         Framework, Angular, dan Capacitor dengan antarmuka dinamis.</li>
-                                    <li>Merancang sistem manajemen gudang <strong
+                                    <li data-i18n-html="exp.indep.b2">Merancang sistem manajemen gudang <strong
                                             class="text-white font-semibold">WAREFIVE</strong> dengan pelacakan kapasitas
                                         rak, audit trail mutasi stok, dan barcode SKU scanner.</li>
-                                    <li>Mengembangkan aplikasi web reservasi hotel <strong
+                                    <li data-i18n-html="exp.indep.b3">Mengembangkan aplikasi web reservasi hotel <strong
                                             class="text-white font-semibold">Aksaya Resort</strong> dan sistem <strong
                                             class="text-white font-semibold">Manajemen Barang</strong> dengan arsitektur
                                         CRUD terstruktur.</li>
@@ -859,18 +882,18 @@
                                 class="bg-[#172030] rounded-2xl p-6 sm:p-7 border border-slate-700/60 hover:border-slate-500/60 hover:shadow-2xl hover:shadow-black/70 transition-all duration-300 space-y-4">
 
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span
+                                    <span data-i18n="exp.edu.date"
                                         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-slate-300 bg-slate-900 border border-slate-700">
                                         2023 - Sekarang (Semester 7)
                                     </span>
-                                    <span
+                                    <span data-i18n="exp.edu.badge"
                                         class="text-[11px] font-mono text-slate-300 bg-slate-900/80 px-2.5 py-0.5 rounded border border-slate-700/80">
                                         Pendidikan Formal
                                     </span>
                                 </div>
 
                                 <div>
-                                    <h4
+                                    <h4 data-i18n="exp.edu.title"
                                         class="text-white font-bold text-lg md:text-xl tracking-tight group-hover:text-white transition-colors">
                                         S1 Teknik Informatika
                                     </h4>
@@ -881,11 +904,11 @@
 
                                 <ul
                                     class="space-y-2 text-slate-300 text-xs sm:text-sm leading-relaxed list-disc list-inside">
-                                    <li>Mendalami kajian Rekayasa Perangkat Lunak, Struktur Data & Algoritma, Basis Data
+                                    <li data-i18n="exp.edu.b1">Mendalami kajian Rekayasa Perangkat Lunak, Struktur Data & Algoritma, Basis Data
                                         Relasional, serta Pemrograman Berorientasi Objek.</li>
-                                    <li>Aktif mengeksplorasi integrasi sistem web modern dan memiliki ketertarikan
+                                    <li data-i18n="exp.edu.b2">Aktif mengeksplorasi integrasi sistem web modern dan memiliki ketertarikan
                                         analitis kuat dalam bidang Data Science serta Machine Learning.</li>
-                                    <li>Dipercaya berkontribusi dalam tim teknis pemeliharaan sistem informasi kampus
+                                    <li data-i18n="exp.edu.b3">Dipercaya berkontribusi dalam tim teknis pemeliharaan sistem informasi kampus
                                         berdasarkan kompetensi dan dedikasi teknis yang teruji.</li>
                                 </ul>
 
@@ -930,10 +953,10 @@
 
         <div class="max-w-6xl mx-auto relative z-10">
             <div class="text-center mb-10 space-y-3">
-                <h2 class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Teknologi &
+                <h2 data-i18n="skills.kicker" class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Teknologi &
                     Kompetensi</h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Keahlian Saya</h3>
-                <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                <h3 data-i18n="skills.title" class="text-3xl md:text-4xl font-bold text-white tracking-tight">Keahlian Saya</h3>
+                <p data-i18n="skills.subtitle" class="text-slate-400 text-sm max-w-xl mx-auto">
                     Kombinasi bahasa pemrograman, framework modern, serta perangkat penunjang yang saya gunakan dalam
                     pengembangan proyek.
                 </p>
@@ -942,19 +965,19 @@
 
             <!-- Skill Category Filter Tabs -->
             <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
-                <button type="button" onclick="filterSkills('all', this)"
+                <button type="button" onclick="filterSkills('all', this)" data-i18n="skills.tabAll"
                     class="skill-tab active-tab px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 text-slate-950 shadow-md shadow-white/5 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
                     Semua (16)
                 </button>
-                <button type="button" onclick="filterSkills('frontend', this)"
+                <button type="button" onclick="filterSkills('frontend', this)" data-i18n="skills.tabFrontend"
                     class="skill-tab px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700/80 border border-slate-700/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
                     Frontend
                 </button>
-                <button type="button" onclick="filterSkills('backend', this)"
+                <button type="button" onclick="filterSkills('backend', this)" data-i18n="skills.tabBackend"
                     class="skill-tab px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700/80 border border-slate-700/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
                     Backend & Database
                 </button>
-                <button type="button" onclick="filterSkills('tools', this)"
+                <button type="button" onclick="filterSkills('tools', this)" data-i18n="skills.tabTools"
                     class="skill-tab px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700/80 border border-slate-700/60 transition-all focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
                     Mobile & Tools
                 </button>
@@ -969,10 +992,10 @@
                     <div
                         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs font-mono font-medium shadow-inner shadow-black/40">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        AI Synergy & Accelerated Workflow
+                        <span data-i18n="skills.aiBadge">AI Synergy & Accelerated Workflow</span>
                     </div>
-                    <h4 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">AI-Assisted Development Lab</h4>
-                    <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+                    <h4 data-i18n="skills.aiTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">AI-Assisted Development Lab</h4>
+                    <p data-i18n="skills.aiSubtitle" class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
                         Ekosistem kecerdasan buatan mutakhir yang diintegrasikan secara strategis dalam alur kerja rekayasa perangkat lunak untuk akselerasi riset arsitektur, optimasi algoritma, audit kualitas kode, dan pengembangan otonom.
                     </p>
                 </div>
@@ -1001,7 +1024,7 @@
 
             <!-- Section Header: Center Bold "Proyek Saya" as requested -->
             <div class="text-center mb-16">
-                <h3 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Proyek Saya</h3>
+                <h3 data-i18n="projects.title" class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Proyek Saya</h3>
             </div>
 
             <!-- 3-Column Responsive Cards Grid: Dihasilkan secara dinamis dari projects.js -->
@@ -1025,11 +1048,11 @@
         <div class="max-w-6xl mx-auto space-y-12 relative z-10">
             <!-- Section Header -->
             <div class="text-center space-y-3">
-                <h3 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+                <h3 data-i18n="certs.title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
                     Sertifikasi
                 </h3>
                 <div class="w-12 h-1 bg-gradient-to-r from-slate-400 to-zinc-500 mx-auto rounded-full"></div>
-                <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed pt-1">
+                <p data-i18n="certs.subtitle" class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed pt-1">
                     Dokumentasi sertifikat pelatihan dan kompetensi yang telah saya peroleh.
                 </p>
             </div>
@@ -1054,13 +1077,13 @@
 
         <div class="max-w-3xl mx-auto text-center space-y-8 relative z-10">
             <div class="space-y-3">
-                <h2 class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Mulai Kolaborasi
+                <h2 data-i18n="contact.kicker" class="text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold font-mono">Mulai Kolaborasi
                 </h2>
-                <h3 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">Hubungi Saya</h3>
+                <h3 data-i18n="contact.title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">Hubungi Saya</h3>
                 <div class="w-12 h-1 bg-gradient-to-r from-slate-400 to-zinc-500 mx-auto rounded-full"></div>
             </div>
 
-            <p class="text-slate-300 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+            <p data-i18n="contact.subtitle" class="text-slate-300 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
                 Tertarik untuk berdiskusi seputar peluang proyek web, kolaborasi sistem geospasial, atau tawaran magang?
                 Saya siap menyambut pesan Anda.
             </p>
@@ -1081,7 +1104,7 @@
                             </svg>
                         </div>
                         <div class="overflow-hidden">
-                            <span class="text-xs text-slate-400 font-mono block">Email Resmi:</span>
+                            <span data-i18n="contact.emailLabel" class="text-xs text-slate-400 font-mono block">Email Resmi:</span>
                             <span
                                 class="text-sm md:text-base font-semibold text-white font-mono break-all">yusronaritama@gmail.com</span>
                         </div>
@@ -1094,12 +1117,12 @@
                                 d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3">
                             </path>
                         </svg>
-                        <span>Salin Email</span>
+                        <span data-i18n="contact.copyBtn">Salin Email</span>
                     </button>
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-                    <a href="mailto:yusronaritama@gmail.com"
+                    <a href="mailto:yusronaritama@gmail.com" data-i18n="contact.openEmailBtn"
                         class="w-full sm:w-auto px-8 py-3.5 rounded-xl text-center font-bold text-slate-950 bg-gradient-to-r from-slate-200 via-zinc-200 to-slate-300 hover:from-white hover:to-slate-200 transition-all shadow-lg shadow-white/5 hover:shadow-white/10 hover:-translate-y-0.5 duration-200 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none">
                         Buka Aplikasi Email
                     </a>
@@ -1180,18 +1203,18 @@
 
                 <!-- Navigation Links -->
                 <div class="flex flex-wrap items-center justify-center gap-4 text-slate-400">
-                    <a href="#tentang" class="hover:text-white transition">Tentang</a>
-                    <a href="#pengalaman" class="hover:text-white transition">Pengalaman</a>
-                    <a href="#keahlian" class="hover:text-white transition">Keahlian</a>
-                    <a href="#proyek" class="hover:text-white transition">Proyek</a>
-                    <a href="#sertifikasi" class="hover:text-white transition">Sertifikasi</a>
-                    <a href="#kontak" class="hover:text-white transition">Kontak</a>
+                    <a href="#tentang" data-i18n="nav.about" class="hover:text-white transition">Tentang</a>
+                    <a href="#pengalaman" data-i18n="nav.experience" class="hover:text-white transition">Pengalaman</a>
+                    <a href="#keahlian" data-i18n="nav.skills" class="hover:text-white transition">Keahlian</a>
+                    <a href="#proyek" data-i18n="nav.projects" class="hover:text-white transition">Proyek</a>
+                    <a href="#sertifikasi" data-i18n="nav.certificates" class="hover:text-white transition">Sertifikasi</a>
+                    <a href="#kontak" data-i18n="nav.contact" class="hover:text-white transition">Kontak</a>
                 </div>
             </div>
 
             <!-- Divider & Copyright -->
             <div class="pt-6 border-t border-slate-800/80 text-center text-slate-500 text-[11px]">
-                <p>&copy; 2026 Yusronaritama. Dirancang dengan HTML5, Tailwind CSS, dan Devicon.</p>
+                <p data-i18n-html="footer.copyright">&copy; 2026 Yusronaritama. Dirancang dengan HTML5, Tailwind CSS, dan Devicon.</p>
             </div>
         </div>
     </footer>
@@ -1235,10 +1258,12 @@
         // 2. Copy Email to Clipboard with Toast
         function copyEmailToClipboard() {
             const email = "yusronaritama@gmail.com";
+            const okMsg = typeof window.t === "function" ? window.t("toast.emailCopied") : "Alamat email berhasil disalin ke clipboard!";
+            const errMsg = typeof window.t === "function" ? window.t("toast.emailFailed") : "Gagal menyalin email otomatis.";
             navigator.clipboard.writeText(email).then(() => {
-                showToast("Alamat email berhasil disalin ke clipboard!");
+                showToast(okMsg);
             }).catch(() => {
-                showToast("Gagal menyalin email otomatis.");
+                showToast(errMsg);
             });
         }
 
@@ -1337,13 +1362,16 @@
 
             <!-- Modal Footer -->
             <div class="flex items-center justify-end px-6 py-3 border-t border-slate-800 bg-slate-900/80 text-xs">
-                <button type="button" onclick="closeCertificateModal()"
+                <button type="button" onclick="closeCertificateModal()" data-i18n="certs.closePreview"
                     class="px-5 py-2 rounded-xl font-semibold text-slate-950 bg-gradient-to-r from-slate-200 via-zinc-200 to-slate-300 hover:from-white hover:to-slate-200 transition shadow">
                     Tutup Pratinjau
                 </button>
             </div>
         </div>
     </div>
+
+    <!-- Script Sistem Multi-Bahasa (Indonesia, English, Deutsch) -->
+    <script src="i18n.js"></script>
 
     <!-- Script Partisi Modular Keahlian & AI Tools -->
     <script src="skills.js"></script>

@@ -106,6 +106,7 @@ const skillsData = [
 // 2. Data AI-Assisted Development Tools
 const aiToolsData = [
     {
+        i18nKey: "gemini",
         name: "Google Gemini",
         role: "Riset & Solusi Arsitektur",
         badge: "Multimodal LLM",
@@ -126,6 +127,7 @@ const aiToolsData = [
               </svg>`
     },
     {
+        i18nKey: "chatgpt",
         name: "ChatGPT",
         role: "Logika & Dokumentasi",
         badge: "Reasoning Engine",
@@ -146,6 +148,7 @@ const aiToolsData = [
               </svg>`
     },
     {
+        i18nKey: "claude",
         name: "Claude",
         role: "Refactoring & Code Review",
         badge: "Clean Code",
@@ -166,6 +169,7 @@ const aiToolsData = [
               </svg>`
     },
     {
+        i18nKey: "antigravity",
         name: "Antigravity IDE",
         role: "AI Agentic Development",
         badge: "Agentic Studio",
@@ -208,7 +212,15 @@ function renderAITools() {
     const container = document.getElementById('ai-tools-container');
     if (!container) return;
 
-    container.innerHTML = aiToolsData.map(tool => `
+    const translate = typeof window.t === 'function' ? window.t : null;
+    const usageLabel = translate ? translate('skills.aiUsageLabel') : 'Pemanfaatan:';
+
+    container.innerHTML = aiToolsData.map(tool => {
+        const role = translate && tool.i18nKey ? translate(`ai.${tool.i18nKey}.role`) : tool.role;
+        const desc = translate && tool.i18nKey ? translate(`ai.${tool.i18nKey}.desc`) : tool.desc;
+        const stat = translate && tool.i18nKey ? translate(`ai.${tool.i18nKey}.stat`) : tool.stat;
+
+        return `
         <div class="group relative rounded-2xl p-[1px] transition-all duration-300 hover:-translate-y-2">
             <!-- Dynamic Gradient Glow Border on Hover -->
             <div class="absolute -inset-0.5 rounded-2xl ${tool.color.glowBorder} opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm pointer-events-none"></div>
@@ -238,13 +250,13 @@ function renderAITools() {
                             <span class="w-1.5 h-1.5 rounded-full ${tool.color.dot}"></span>
                         </div>
                         <p class="text-xs font-mono font-medium ${tool.color.roleText}">
-                            ${tool.role}
+                            ${role}
                         </p>
                     </div>
 
                     <!-- Description -->
                     <p class="text-xs text-slate-300 leading-relaxed mt-3">
-                        ${tool.desc}
+                        ${desc}
                     </p>
                 </div>
 
@@ -258,13 +270,14 @@ function renderAITools() {
                         `).join('')}
                     </div>
                     <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1">
-                        <span class="text-[10px] text-slate-400">Pemanfaatan:</span>
-                        <span class="font-semibold ${tool.color.statColor}">${tool.stat}</span>
+                        <span class="text-[10px] text-slate-400">${usageLabel}</span>
+                        <span class="font-semibold ${tool.color.statColor}">${stat}</span>
                     </div>
                 </div>
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 }
 
 // 5. Fungsi Filter Kategori Keahlian
