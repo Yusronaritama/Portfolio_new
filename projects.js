@@ -124,8 +124,10 @@ const projectsData = [
         `
     },
     {
-        id: "warerex",
-        title: "WAREREX - Warehouse Management System",
+        id: "warefive",
+        title: "WAREFIVE - Warehouse Management System",
+        // Link domain produksi (ganti URL di bawah dengan domain asli Anda):
+        liveUrl: "https://warefive.my.id/",
         repoUrl: "https://github.com/Yusronaritama/warehouse.git",
         // 3 Gambar screenshot/mockup lokal:
         images: [
@@ -142,7 +144,7 @@ const projectsData = [
                 <div class="flex items-center justify-between pb-1.5 border-b border-slate-800">
                     <div class="flex items-center gap-1.5 text-xs font-bold text-white">
                         <span class="text-slate-300">📦</span>
-                        <span>WAREREX Warehouse</span>
+                        <span>WAREFIVE Warehouse</span>
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[8px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                         <span class="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -438,8 +440,10 @@ function renderProjects() {
     if (!container) return;
 
     container.innerHTML = projectsData.map(project => {
-        const displayUrl = project.repoUrl
-            ? project.repoUrl.replace('https://', '').replace('.git', '')
+        const isLiveProd = Boolean(project.liveUrl);
+        const targetUrl = project.liveUrl || project.repoUrl;
+        const displayUrl = targetUrl
+            ? targetUrl.replace(/^https?:\/\//, '').replace(/\.git$/, '').replace(/\/$/, '')
             : 'github.com/Yusronaritama';
 
         const hasImages = project.images && project.images.length > 0;
@@ -519,11 +523,29 @@ function renderProjects() {
             </span>
         `).join('');
 
+        const actionLabelHtml = isLiveProd
+            ? `
+                <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400 group-hover:text-emerald-300 font-mono font-medium opacity-90 group-hover:opacity-100 transition-all flex-shrink-0 ml-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                    </svg>
+                    <span>Live Site ↗</span>
+                </span>
+            `
+            : `
+                <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 group-hover:text-white font-mono font-medium opacity-90 group-hover:opacity-100 transition-all flex-shrink-0 ml-1">
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                    <span>GitHub ↗</span>
+                </span>
+            `;
+
         return `
-            <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" 
+            <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" 
                class="group bg-[#172030] rounded-2xl overflow-hidden border border-slate-700/60 hover:border-slate-500/60 hover:shadow-2xl hover:shadow-black/70 transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 cursor-pointer">
                 
-                <!-- Browser Header Bar (Menampilkan URL GitHub Langsung) -->
+                <!-- Browser Header Bar (Menampilkan URL Domain / GitHub Langsung) -->
                 <div class="bg-[#121824] px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs">
                     <!-- Mac-style Window Controls -->
                     <div class="flex items-center gap-1.5">
@@ -532,7 +554,7 @@ function renderProjects() {
                         <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
                     </div>
                     
-                    <!-- URL Address Bar (Tarik langsung dari project.repoUrl) -->
+                    <!-- URL Address Bar (Tarik langsung dari liveUrl atau repoUrl) -->
                     <div class="bg-slate-900/90 text-slate-300 text-[10px] font-mono px-2.5 py-1 rounded-md border border-slate-800 flex items-center gap-1.5 max-w-[170px] sm:max-w-[220px] truncate shadow-inner">
                         <span class="text-emerald-400 text-[9px]">🔒</span>
                         <span class="truncate text-slate-300">${displayUrl}</span>
@@ -548,7 +570,7 @@ function renderProjects() {
                 <!-- Tampilan Preview Utama Proyek (Slider 3 Gambar atau Tampilan Default) -->
                 ${previewContent}
 
-                <!-- Bar Judul Bawah & Tautan GitHub Langsung -->
+                <!-- Bar Judul Bawah & Tautan Redirect Langsung -->
                 <div class="bg-cardheader px-5 py-4 border-t border-slate-700/60 mt-auto flex items-center justify-between">
                     <div class="min-w-0 mr-2">
                         <h4 class="text-white font-semibold text-base tracking-tight truncate group-hover:text-white transition-colors">
@@ -558,12 +580,7 @@ function renderProjects() {
                             ${techTagsHtml}
                         </div>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 group-hover:text-white font-mono font-medium opacity-90 group-hover:opacity-100 transition-all flex-shrink-0 ml-1">
-                        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
-                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-                        </svg>
-                        <span>GitHub ↗</span>
-                    </span>
+                    ${actionLabelHtml}
                 </div>
             </a>
         `;
